@@ -1,0 +1,264 @@
+// NOTE:  THIS FILE IS AUTOMATICALLY REGENERATED, 
+//DO NOT EDIT THIS HEADER, YOUR COMMENTS WILL BE LOST IF YOU DO
+// Multiplayer options script
+//
+// Format:
+//  Version [float]
+//  Options description followed by 
+//  Options defaults
+//
+// Option description syntax:
+//
+//  "cvar" { "Prompt" { type [ type info ] } { default } }
+//
+//  type = 
+//   BOOL   (a yes/no toggle)
+//   STRING
+//   NUMBER
+//   LIST
+//
+// type info:
+// BOOL                 no type info
+// NUMBER       min max range, use -1 -1 for no limits
+// STRING       no type info
+// LIST          delimited list of options value pairs
+//
+//
+// default depends on type
+// BOOL is "0" or "1"
+// NUMBER is "value"
+// STRING is "value"
+// LIST is "index", where index "0" is the first element of the list
+
+
+// Half-Life Server Configuration Layout Script (stores last settings chosen, too)
+// File generated:  Mon Jul 12 05:28:33 PM
+//
+//
+// Cvar	-	Setting
+
+VERSION 1.0
+
+DESCRIPTION SERVER_OPTIONS
+{
+	"mp_timelimit"
+	{
+		"#CStrike_Timelimit"
+		{ NUMBER 0 -1 }
+		{ "20" }
+	}
+
+	"mp_winlimit"
+	{
+		"#CStrike_WinLimit"
+		{ NUMBER 0 -1 }
+		{ "0" }
+	}
+
+	"mp_maxrounds"
+	{
+		"#CStrike_RoundLimit"
+		{ NUMBER 0 -1 }
+		{ "0" }
+	}
+
+	"mp_roundtime"
+	{
+		"#CStrike_RoundTime"
+		{ NUMBER 0 15 }
+		{ "5" }
+	}
+
+	"mp_freezetime"
+	{
+		"#CStrike_FreezeTime"
+		{ NUMBER 0 60 }
+		{ "6" }
+	}
+
+	"mp_buytime"
+	{
+		"#CStrike_BuyTime"
+		{ NUMBER 0.25 -1 }
+		{ "1.5" }
+	}
+
+	"mp_startmoney"
+	{
+		"#CStrike_StartMoney"
+		{ NUMBER 800 16000 }
+		{ "800" }
+	}
+
+	"mp_force_default_player_models"
+	{
+		"#CStrike_Settings_ForceDefaultPlayerModels"
+		{
+			LIST
+			"#CStrike_Settings_ForceDefaultPlayerModels_0" "0"
+			"#CStrike_Settings_ForceDefaultPlayerModels_1" "1"
+			"#CStrike_Settings_ForceDefaultPlayerModels_2" "2"
+		}
+		{ "0" }
+	}
+
+	"mp_footsteps"
+	{
+		"#Valve_Footsteps"
+		{ BOOL }
+		{ "1" }
+	}
+
+	"mp_forcecamera"
+	{
+		"#CStrike_Death_Camera_Type"
+		{
+			LIST
+			"#CStrike_Spectate_Anyone" "0"
+			"#CStrike_Spectate_Team_Only" "1"
+		}
+		{ "0" }
+	}
+	"mp_fadetoblack"
+	{
+		"#CStrike_Fade_To_Black"
+		{ BOOL }
+		{ "0" }
+	}
+
+	"mp_friendlyfire"
+	{
+		"#Valve_Friendly_Fire"
+		{ BOOL }
+		{ "0" }
+	}
+
+	"mp_tkpunish"
+	{
+		"#CStrike_TK_Punish"
+		{ BOOL }
+		{ "1" }
+	}
+
+	"mp_autokick"
+	{
+		"#CStrike_AutoKick"
+		{ BOOL }
+		{ "0" }
+	}
+
+	"mp_hostagepenalty"
+	{
+		"#CStrike_Hostage_Penalty"
+		{ NUMBER 0 -1 }
+		{ "5" }
+	}
+
+	"mp_flashlight"
+	{
+		"#CStrike_Allow_Flashlight"
+		{ BOOL }
+		{ "0" }
+	}
+
+	"mp_match_can_clinch"
+	{
+		"#CStrike_Settings_MatchCanClinch"
+		{ BOOL }
+		{ "0" }
+	}
+
+	"mp_do_warmup_period"
+	{
+		"#CStrike_Settings_DoWarmupPeriod"
+		{ BOOL }
+		{ "0" }
+	}
+
+	"mp_warmuptime"
+	{
+		"#CStrike_Settings_WarmupTime"
+		{ NUMBER 5 -1 }
+		{ "30" }
+	}
+
+	"mp_money_disabled"
+	{
+		"#CStrike_Settings_MoneyDisabled"
+		{ BOOL }
+		{ "0" }
+	}
+
+	"mp_halftime"
+	{
+		"#CStrike_Settings_HalfTime"
+		{ BOOL }
+		{ "0" }
+	}
+
+	"mp_overtime_enable"
+	{
+		"#CStrike_Settings_OvertimeEnable"
+		{ BOOL }
+		{ "0" }
+	}
+
+	"mp_teammates_are_enemies"
+	{
+		"#CStrike_Settings_TeammatesAreEnemies"
+		{ BOOL }
+		{ "0" }
+	}
+
+	"mp_randomspawn"
+	{
+		"#CStrike_Settings_RandomSpawn"
+		{ BOOL }
+		{ "0" }
+	}
+
+	"mp_buy_anywhere"
+	{
+		"#CStrike_Settings_BuyAnywhere"
+		{ BOOL }
+		{ "0" }
+	}
+
+	"mp_solid_teammates"
+	{
+		"#CStrike_Settings_SolidTeammates"
+		{
+			LIST
+			"#CStrike_Settings_SolidTeammates_0" "0"
+			"#CStrike_Settings_SolidTeammates_1" "1"
+			"#CStrike_Settings_SolidTeammates_2" "2"
+		}
+		{ "1" }
+	}
+
+	"mp_solid_enemies"
+	{
+		"#CStrike_Settings_SolidEnemies"
+		{
+			LIST
+			"#CStrike_Settings_SolidTeammates_0" "0"
+			"#CStrike_Settings_SolidTeammates_1" "1"
+			"#CStrike_Settings_SolidTeammates_2" "2"
+		}
+		{ "1" }
+	}
+
+	"sv_weapon_magazine_reload"
+	{
+		"#CStrike_Settings_MagazineReload"
+		{ BOOL }
+		{ "1" }
+	}
+
+	"sv_alltalk"
+	{
+		"#CStrike_Settings_AllTalk"
+		{ BOOL }
+		{ "1" }
+	}
+}

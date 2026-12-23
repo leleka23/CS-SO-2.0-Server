@@ -1,0 +1,17 @@
+{
+  "bind": "127.0.0.1",
+  "port": 28100,
+  "passwordHash": "CHANGEME",
+  "options": {
+    "exe": "cssods_win64.exe",
+    "serverPort": 27015,
+    "map": "de_dust2_go",
+    "maxplayers": 10,
+    "gameType": "classic",
+    "gameMode": "competitive",
+    "tickrate": 64,
+    "insecure": true,
+    "extraArgs": "",
+    "rconPassword": "CHANGEME"
+  }
+}

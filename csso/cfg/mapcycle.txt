@@ -1,0 +1,15 @@
+// ============================================================
+//  Source Offensive 2.0 - карты сервера (Competitive 5v5)
+// ============================================================
+de_dust2_go
+de_mirage_go
+de_inferno_go
+de_nuke_go
+de_overpass_go
+de_vertigo_go
+de_ancient_go
+de_anubis_go
+de_train_go
+de_cache_go
+de_tuscan_go
+cs_office_go

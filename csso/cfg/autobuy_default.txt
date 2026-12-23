@@ -1,0 +1,21 @@
+// This list of "buy aliases" is used by the AutoBuy system.
+// The system begins with the first alias in the list, and attempts to purchase it.
+// If a primary weapon is successfully purchased, all later primary weapon aliases are skipped.
+// Similarly, secondary weapon buy alias are skipped once a seconary weapon has been purchased.
+//
+// You can customize this list to reflect your weapon and equipment preferences and priorities.
+// DON'T MODIFY THIS FILE DIRECTLY.  Instead, copy it to autobuy.txt and make your modifications there.
+//
+// The console command for autobuy is "autobuy"
+
+assaultsuit
+kevlar
+m4a4
+m4a1_silencer
+ak47
+famas
+galilar
+mp7
+mp5sd
+nova
+defuser

@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>CS:SO — Панель управления сервером</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<svg class="svg-sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-dashboard" viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v4h-7zM13 10h7v10h-7zM4 13h7v7H4z"/></symbol>
+  <symbol id="i-terminal" viewBox="0 0 24 24"><path d="M4 5h16v14H4z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m7 9 3 3-3 3M12.5 15H17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M5 4v16M12 4v16M19 4v16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="5" cy="9" r="2.4" fill="currentColor"/><circle cx="12" cy="15" r="2.4" fill="currentColor"/><circle cx="19" cy="7" r="2.4" fill="currentColor"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M14 3v5h5M9 12h6M9 16h6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-puzzle" viewBox="0 0 24 24"><path d="M10 4a2 2 0 1 1 4 0v1h3a1 1 0 0 1 1 1v3h1a2 2 0 1 1 0 4h-1v3a1 1 0 0 1-1 1h-3v-1a2 2 0 1 0-4 0v1H7a1 1 0 0 1-1-1v-3H5a2 2 0 1 1 0-4h1V6a1 1 0 0 1 1-1h3z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="m3 6 6-2 6 2 6-2v14l-6 2-6-2-6 2z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 4v14M15 6v14" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-power" viewBox="0 0 24 24"><path d="M12 3v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M6.5 6.5a8 8 0 1 0 11 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-restart" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-.8 4.2M20 4v7h-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-.8 4.2M20 4v7h-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-logout" viewBox="0 0 24 24"><path d="M10 4H5v16h5M14 8l4 4-4 4M9 12h9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M5 20h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 20c0-3.3 2.5-5.5 5.5-5.5s5.5 2.2 5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M16 5.2A3 3 0 0 1 16 11M17.5 14.7c1.9.5 3 2.2 3 4.3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M15 9V5H4v11h5" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-warning" viewBox="0 0 24 24"><path d="M12 3 2.5 20h19z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 9v5M12 17v.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6h7l2 2h9v11H3z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+</svg>
+
+<div id="login-screen" class="login-screen">
+  <div class="login-backdrop"></div>
+  <div class="login-card">
+    <div class="login-logo">
+      <div class="logo-mark">SO</div>
+      <div>
+        <div class="login-title">CS:SO <span>2.0</span></div>
+        <div class="login-subtitle">SERVER CONTROL PANEL</div>
+      </div>
+    </div>
+    <form id="login-form" autocomplete="on">
+      <label class="field-label" for="login-password">Пароль панели</label>
+      <div class="password-wrap">
+        <input id="login-password" type="password" placeholder="Введите пароль" autocomplete="current-password" required>
+        <button type="button" class="icon-btn password-eye" id="login-eye" title="Показать пароль">
+          <svg><use href="#i-eye"/></svg>
+        </button>
+      </div>
+      <div class="form-error hidden" id="login-error"></div>
+      <button class="btn btn-primary btn-block" type="submit" id="login-submit">Войти в панель</button>
+    </form>
+    <div class="login-footer">
+      <span class="dot-mini"></span> Локальная панель управления сервером Source Offensive
+    </div>
+  </div>
+</div>
+
+<div id="app" class="app hidden">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="logo-mark small">SO</div>
+      <div>
+        <strong>CS:SO</strong>
+        <span>Server Panel</span>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <button class="nav-item active" data-page="dashboard">
+        <svg><use href="#i-dashboard"/></svg><span>Обзор</span>
+      </button>
+      <button class="nav-item" data-page="console">
+        <svg><use href="#i-terminal"/></svg><span>Консоль</span><em class="nav-badge hidden" id="console-badge">0</em>
+      </button>
+      <button class="nav-item" data-page="server">
+        <svg><use href="#i-sliders"/></svg><span>Настройки сервера</span>
+      </button>
+      <button class="nav-item" data-page="startup">
+        <svg><use href="#i-play"/></svg><span>Запуск</span>
+      </button>
+      <button class="nav-item" data-page="configs">
+        <svg><use href="#i-file"/></svg><span>Конфиги</span>
+      </button>
+      <button class="nav-item" data-page="plugins">
+        <svg><use href="#i-puzzle"/></svg><span>Плагины</span>
+      </button>
+      <button class="nav-item" data-page="maps">
+        <svg><use href="#i-map"/></svg><span>Карты</span>
+      </button>
+      <div class="nav-separator"></div>
+      <button class="nav-item" data-page="panel">
+        <svg><use href="#i-shield"/></svg><span>Панель</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="side-status">
+        <span class="dot offline" id="side-dot"></span>
+        <div>
+          <strong id="side-status-text">Сервер выключен</strong>
+          <small id="side-status-sub">—</small>
+        </div>
+      </div>
+      <button class="nav-item nav-logout" id="logout-btn">
+        <svg><use href="#i-logout"/></svg><span>Выйти</span>
+      </button>
+    </div>
+  </aside>
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="icon-btn menu-toggle" id="menu-toggle" title="Меню"><svg><use href="#i-menu"/></svg></button>
+      <div class="topbar-title" id="page-title">Обзор</div>
+      <div class="topbar-right">
+        <div class="status-pill offline" id="top-status"><span class="dot"></span><span id="top-status-text">Выключен</span></div>
+        <div class="server-address" id="top-addr">127.0.0.1:27015</div>
+        <button class="icon-btn" id="refresh-status" title="Обновить состояние"><svg><use href="#i-refresh"/></svg></button>
+      </div>
+    </header>
+
+    <div class="warnings" id="global-warnings"></div>
+
+    <div class="content">
+      <!-- ==================== DASHBOARD ==================== -->
+      <section class="page active" id="page-dashboard">
+        <div class="hero card">
+          <div class="hero-glow"></div>
+          <div class="hero-main">
+            <div class="eyebrow">Источник: Source Offensive</div>
+            <h1 id="dash-hostname">Source Offensive Server</h1>
+            <div class="hero-meta">
+              <span class="tag" id="dash-mode">Casual</span>
+              <span class="tag" id="dash-map">de_dust2_go</span>
+              <span class="tag muted" id="dash-exe">cssods_win64.exe</span>
+            </div>
+            <div class="hero-actions">
+              <button class="btn btn-primary" id="btn-start"><svg><use href="#i-play"/></svg>Запустить</button>
+              <button class="btn btn-ghost" id="btn-restart"><svg><use href="#i-restart"/></svg>Перезапустить</button>
+              <button class="btn btn-danger-ghost" id="btn-stop"><svg><use href="#i-power"/></svg>Остановить</button>
+            </div>
+          </div>
+          <div class="hero-side">
+            <div class="status-orb" id="dash-orb">
+              <div class="orb-ring"></div>
+              <div class="orb-core"></div>
+            </div>
+            <div class="hero-state" id="dash-state">Сервер выключен</div>
+            <div class="hero-uptime" id="dash-uptime">—</div>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat card">
+            <div class="stat-label">Игроки</div>
+            <div class="stat-value" id="stat-players">0 <span>/ 0</span></div>
+            <div class="stat-sub" id="stat-players-sub">RCON недоступен</div>
+          </div>
+          <div class="stat card">
+            <div class="stat-label">Текущая карта</div>
+            <div class="stat-value small" id="stat-map">—</div>
+            <div class="stat-sub" id="stat-map-sub">—</div>
+          </div>
+          <div class="stat card">
+            <div class="stat-label">Порт · UDP</div>
+            <div class="stat-value" id="stat-port">27015</div>
+            <div class="stat-sub" id="stat-port-sub">не слушается</div>
+          </div>
+          <div class="stat card">
+            <div class="stat-label">Steam</div>
+            <div class="stat-value small" id="stat-steam">Проверка…</div>
+            <div class="stat-sub" id="stat-steam-sub">—</div>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="card players-card">
+            <div class="card-head">
+              <div>
+                <h2>Игроки на сервере</h2>
+                <p id="players-count">0 подключений</p>
+              </div>
+              <button class="btn btn-small btn-ghost" id="players-refresh">Обновить</button>
+            </div>
+            <div class="player-list" id="players-list">
+              <div class="empty-state">
+                <svg><use href="#i-users"/></svg>
+                <span>Нет данных. Сервер выключен или RCON недоступен.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card console-card-mini">
+            <div class="card-head">
+              <div>
+                <h2>Консоль</h2>
+                <p>Последние события сервера</p>
+              </div>
+              <button class="btn btn-small btn-ghost" data-page="console">Открыть</button>
+            </div>
+            <pre class="console-preview" id="console-preview"></pre>
+          </div>
+        </div>
+
+        <div class="dashboard-grid two">
+          <div class="card">
+            <div class="card-head">
+              <div><h2>Быстрые действия</h2><p>Выполняются через RCON</p></div>
+            </div>
+            <div class="quick-actions">
+              <div class="quick-row">
+                <select id="quick-map" class="input"></select>
+                <button class="btn btn-small" id="quick-map-btn">Сменить карту</button>
+              </div>
+              <form class="quick-row" id="quick-say-form">
+                <input class="input" id="quick-say-input" maxlength="200" placeholder="Сообщение всем игрокам…">
+                <button class="btn btn-small" type="submit">Отправить</button>
+              </form>
+              <div class="quick-row">
+                <button class="btn btn-small btn-ghost" id="quick-restart-panel">Перезапустить сервер</button>
+                <button class="btn btn-small btn-ghost" id="quick-console">Открыть консоль</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div><h2>Информация</h2><p>Состояние экземпляра</p></div>
+            </div>
+            <dl class="info-list">
+              <div><dt>Режим</dt><dd id="info-mode">—</dd></div>
+              <div><dt>RCON</dt><dd id="info-rcon">—</dd></div>
+              <div><dt>PID</dt><dd id="info-pid">—</dd></div>
+              <div><dt>Обновление</dt><dd id="info-tickrate">—</dd></div>
+              <div><dt>Лог сервера</dt><dd id="info-log" class="mono">—</dd></div>
+              <div><dt>Steam</dt><dd id="info-steam">—</dd><button class="link-btn hidden" id="info-steam-start">Запустить Steam</button></div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== CONSOLE ==================== -->
+      <section class="page" id="page-console">
+        <div class="page-head">
+          <div>
+            <h2>Консоль сервера</h2>
+            <p>Живой вывод <code>qconsole.log</code> и команды через RCON</p>
+          </div>
+          <div class="page-head-actions">
+            <span class="chip" id="console-rcon-chip">RCON: —</span>
+            <label class="checkline"><input type="checkbox" id="console-autoscroll" checked> Автопрокрутка</label>
+            <button class="btn btn-small btn-ghost" id="console-clear">Очистить</button>
+            <a class="btn btn-small btn-ghost" href="/api/logs/download">Скачать лог</a>
+          </div>
+        </div>
+        <div class="card console-shell">
+          <div class="console-output" id="console-output"></div>
+          <form class="console-input-row" id="console-form">
+            <span class="prompt">rcon&gt;</span>
+            <input id="console-input" class="console-input" placeholder="status, say Привет, changelevel de_dust2_go…" autocomplete="off" spellcheck="false">
+            <button class="btn btn-primary" type="submit">Выполнить</button>
+          </form>
+          <div class="console-quick">
+            <span>Быстро:</span>
+            <button class="chip-btn" data-cmd="status">status</button>
+            <button class="chip-btn" data-cmd="stats">stats</button>
+            <button class="chip-btn" data-cmd="users">users</button>
+            <button class="chip-btn" data-cmd="say Привет!">say</button>
+            <button class="chip-btn" data-cmd="mp_restartgame 1">restart round</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SERVER SETTINGS ==================== -->
+      <section class="page" id="page-server">
+        <div class="page-head">
+          <div>
+            <h2>Настройки сервера</h2>
+            <p>Правка <code>server.cfg</code> и переопределений режимов</p>
+          </div>
+          <div class="page-head-actions">
+            <select id="settings-file" class="input input-small"></select>
+          </div>
+        </div>
+        <div class="card settings-card">
+          <div class="settings-toolbar">
+            <div class="tabs" id="settings-tabs">
+              <button class="tab active" data-tab="form">Форма</button>
+              <button class="tab" data-tab="raw">Исходник</button>
+            </div>
+            <div class="file-state" id="settings-file-state">—</div>
+          </div>
+
+          <div class="settings-panel" id="settings-panel-form">
+            <div id="settings-form" class="settings-form"></div>
+          </div>
+
+          <div class="settings-panel hidden" id="settings-panel-raw">
+            <textarea id="settings-raw-text" class="code-editor" spellcheck="false" placeholder="// server.cfg"></textarea>
+          </div>
+
+          <div class="settings-actions">
+            <button class="btn btn-primary" id="settings-save">Сохранить изменения</button>
+            <button class="btn btn-ghost" id="settings-exec">Применить (exec)</button>
+            <button class="btn btn-ghost" id="settings-reload">Сбросить</button>
+            <span class="save-state" id="settings-save-state"></span>
+          </div>
+          <p class="hint">
+            Общие параметры пишутся в <code>server.cfg</code>. Игровые правила режима (<code>mp_*</code>, <code>cash_*</code>)
+            выполняются из <code>gamemode_&lt;режим&gt;.cfg</code> при каждой загрузке карты и переопределяют <code>server.cfg</code>,
+            поэтому для них используйте файл <code>gamemode_&lt;режим&gt;_server.cfg</code> в списке выше.
+            Резервные копии сохраняются автоматически в <code>panel/data/backups</code>.
+          </p>
+        </div>
+      </section>
+
+      <!-- ==================== STARTUP ==================== -->
+      <section class="page" id="page-startup">
+        <div class="page-head">
+          <div>
+            <h2>Параметры запуска</h2>
+            <p>Как будет запускаться выделенный сервер</p>
+          </div>
+          <div class="page-head-actions">
+            <button class="btn btn-small btn-primary" id="startup-start"><svg><use href="#i-play"/></svg>Запустить</button>
+            <button class="btn btn-small btn-ghost" id="startup-restart"><svg><use href="#i-restart"/></svg>Перезапустить</button>
+            <button class="btn btn-small btn-danger-ghost" id="startup-stop"><svg><use href="#i-power"/></svg>Остановить</button>
+          </div>
+        </div>
+
+        <div class="startup-grid">
+          <div class="card">
+            <div class="card-head"><div><h2>Основные параметры</h2><p>Применяются после сохранения и перезапуска</p></div></div>
+            <div class="fields-grid">
+              <div class="field">
+                <label for="opt-exe">Исполняемый файл</label>
+                <select id="opt-exe" class="input"></select>
+                <small>64-битная версия рекомендуется</small>
+              </div>
+              <div class="field">
+                <label for="opt-port">Порт сервера (UDP)</label>
+                <input id="opt-port" class="input" type="number" min="1" max="65535" value="27015">
+                <small>По умолчанию 27015</small>
+              </div>
+              <div class="field">
+                <label for="opt-maxplayers">Максимум игроков</label>
+                <input id="opt-maxplayers" class="input" type="number" min="1" max="64" value="16">
+                <small>Для competitive обычно 10</small>
+              </div>
+              <div class="field">
+                <label for="opt-tickrate">Тикрейт</label>
+                <input id="opt-tickrate" class="input" type="number" min="0" max="1000" value="66">
+                <small>66 — стандарт Source</small>
+              </div>
+              <div class="field field-wide">
+                <label for="opt-map">Стартовая карта</label>
+                <select id="opt-map" class="input"></select>
+              </div>
+              <div class="field">
+                <label for="opt-gametype">Тип игры</label>
+                <select id="opt-gametype" class="input"></select>
+              </div>
+              <div class="field">
+                <label for="opt-gamemode">Режим</label>
+                <select id="opt-gamemode" class="input"></select>
+              </div>
+              <div class="field">
+                <label for="opt-rcon">Пароль RCON</label>
+                <div class="input-with-btn">
+                  <input id="opt-rcon" class="input" type="text" autocomplete="off" spellcheck="false">
+                  <button class="icon-btn" id="rcon-generate" title="Сгенерировать"><svg><use href="#i-refresh"/></svg></button>
+                  <button class="icon-btn" id="rcon-copy" title="Скопировать"><svg><use href="#i-copy"/></svg></button>
+                </div>
+                <small>Используется панелью для управления сервером</small>
+              </div>
+              <div class="field field-wide">
+                <label for="opt-extra">Дополнительные аргументы</label>
+                <input id="opt-extra" class="input" type="text" placeholder="например: -nohltv +sv_lan 0">
+                <small>Добавляются в командную строку как есть</small>
+              </div>
+              <div class="field field-wide">
+                <label class="checkline"><input type="checkbox" id="opt-insecure" checked> Запускать с <code>-insecure</code></label>
+                <small>Обязательно для CS:SO, иначе игроки не смогут подключиться</small>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button class="btn btn-primary" id="startup-save">Сохранить параметры</button>
+              <button class="btn btn-ghost" id="startup-save-start">Сохранить и запустить</button>
+              <span class="save-state" id="startup-save-state"></span>
+            </div>
+          </div>
+
+          <div class="startup-side">
+            <div class="card">
+              <div class="card-head"><div><h2>Команда запуска</h2><p>Предпросмотр</p></div></div>
+              <pre class="command-preview" id="launch-preview">—</pre>
+              <p class="hint">Панель добавляет <code>-condebug</code>, чтобы читать консоль сервера.</p>
+            </div>
+            <div class="card steam-card">
+              <div class="card-head"><div><h2>Steam</h2><p>Для CS:SO обычно требуется запущенный Steam</p></div></div>
+              <div class="steam-state">
+                <span class="dot offline" id="steam-dot"></span>
+                <div>
+                  <strong id="steam-state-text">Проверка…</strong>
+                  <small id="steam-path">—</small>
+                </div>
+              </div>
+              <button class="btn btn-ghost btn-block" id="startup-steam">Запустить Steam</button>
+              <p class="hint" id="steam-hint">Если сервер зависает на заставке и не открывает порт — проверьте, запущен ли Steam.</p>
+            </div>
+            <div class="card">
+              <div class="card-head"><div><h2>Требования</h2></div></div>
+              <ul class="plain-list">
+                <li>Запускайте через панель — она хранит порт и пароль RCON.</li>
+                <li>Порт должен быть свободен; для доступа извне откройте UDP на роутере/файрволе.</li>
+                <li>Флаг <code>-insecure</code> обязателен для этого билда.</li>
+                <li>Плагины из <code>custom</code> читаются только при старте сервера.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== CONFIGS ==================== -->
+      <section class="page" id="page-configs">
+        <div class="page-head">
+          <div>
+            <h2>Файлы конфигурации</h2>
+            <p>Редактор <code>csso/cfg</code> с автоматическими резервными копиями</p>
+          </div>
+          <div class="page-head-actions">
+            <button class="btn btn-small btn-ghost" id="configs-new-mapcycle"><svg><use href="#i-plus"/></svg>Создать mapcycle.txt</button>
+            <button class="btn btn-small btn-ghost" id="configs-refresh"><svg><use href="#i-refresh"/></svg>Обновить список</button>
+          </div>
+        </div>
+        <div class="configs-layout">
+          <div class="card file-list-card">
+            <div class="card-head"><div><h2>Файлы</h2><p id="files-count">—</p></div></div>
+            <div class="file-list" id="file-list"></div>
+          </div>
+          <div class="card editor-card">
+            <div class="editor-head">
+              <div>
+                <h2 id="editor-name">Выберите файл</h2>
+                <p class="mono" id="editor-path">—</p>
+              </div>
+              <div class="editor-actions">
+                <span class="save-state" id="editor-state"></span>
+                <button class="btn btn-small btn-ghost" id="editor-reload">Сбросить</button>
+                <button class="btn btn-small btn-ghost" id="editor-download"><svg><use href="#i-download"/></svg>Скачать</button>
+                <button class="btn btn-small btn-primary" id="editor-save">Сохранить</button>
+              </div>
+            </div>
+            <textarea id="file-editor" class="code-editor tall" spellcheck="false" placeholder="Выберите файл слева"></textarea>
+            <p class="hint">Конфиги сохраняются в кодировке UTF-8. Перед перезаписью создаётся резервная копия.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== PLUGINS ==================== -->
+      <section class="page" id="page-plugins">
+        <div class="page-head">
+          <div>
+            <h2>Плагины и дополнения</h2>
+            <p>Папки и VPK из <code>csso/custom</code> — включайте и выключайте без удаления</p>
+          </div>
+          <div class="page-head-actions">
+            <button class="btn btn-small btn-ghost" id="plugins-refresh"><svg><use href="#i-refresh"/></svg>Обновить</button>
+            <button class="btn btn-small btn-primary" id="plugins-restart"><svg><use href="#i-restart"/></svg>Перезапустить сервер</button>
+          </div>
+        </div>
+
+        <div class="card upload-card">
+          <div class="upload-head">
+            <div>
+              <h2>Установить плагин</h2>
+              <p>Перетащите <code>.zip</code> или <code>.vpk</code>, либо выберите файл</p>
+            </div>
+            <label class="btn btn-primary btn-upload">
+              <svg><use href="#i-upload"/></svg>Выбрать файл
+              <input type="file" id="plugin-file" accept=".zip,.vpk" multiple hidden>
+            </label>
+          </div>
+          <div class="dropzone" id="plugin-dropzone">
+            <svg><use href="#i-upload"/></svg>
+            <strong>Перетащите архив сюда</strong>
+            <span>ZIP распакуется в отдельную папку внутри <code>custom</code>, VPK будет добавлен как есть.</span>
+          </div>
+          <div class="upload-progress hidden" id="upload-progress">
+            <div class="progress-label"><span id="upload-name">—</span><span id="upload-percent">0%</span></div>
+            <div class="progress-track"><div class="progress-bar" id="upload-bar"></div></div>
+          </div>
+          <p class="hint">После установки, включения или отключения плагинов перезапустите сервер — папка <code>custom</code> сканируется только при старте.</p>
+        </div>
+
+        <div class="plugin-columns">
+          <div class="card">
+            <div class="card-head">
+              <div><h2>Подключены</h2><p id="plugins-enabled-count">—</p></div>
+            </div>
+            <div class="plugin-list" id="plugins-enabled">
+              <div class="empty-state"><span>Загрузка…</span></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <div><h2>Отключены</h2><p id="plugins-disabled-count">—</p></div>
+            </div>
+            <div class="plugin-list" id="plugins-disabled">
+              <div class="empty-state"><span>Загрузка…</span></div>
+            </div>
+          </div>
+        </div>
+        <p class="hint mono" id="plugins-path">—</p>
+      </section>
+
+      <!-- ==================== MAPS ==================== -->
+      <section class="page" id="page-maps">
+        <div class="page-head">
+          <div>
+            <h2>Карты</h2>
+            <p>Смена карты через RCON без перезапуска сервера</p>
+          </div>
+          <div class="page-head-actions">
+            <div class="search-input">
+              <svg><use href="#i-search"/></svg>
+              <input id="maps-search" class="input" placeholder="Поиск карты…" autocomplete="off">
+            </div>
+            <select id="maps-filter" class="input input-small">
+              <option value="all">Все карты</option>
+              <option value="csso">CS:SO</option>
+              <option value="legacy">Legacy</option>
+              <option value="defuse">de_</option>
+              <option value="hostage">cs_</option>
+              <option value="armsrace">ar_</option>
+            </select>
+            <button class="btn btn-small btn-ghost" id="maps-refresh"><svg><use href="#i-refresh"/></svg>Обновить</button>
+          </div>
+        </div>
+        <div class="maps-toolbar">
+          <span class="chip" id="maps-current">Текущая: —</span>
+          <span class="muted" id="maps-count">—</span>
+        </div>
+        <div class="map-grid" id="map-grid"></div>
+      </section>
+
+      <!-- ==================== PANEL ==================== -->
+      <section class="page" id="page-panel">
+        <div class="page-head">
+          <div>
+            <h2>Панель</h2>
+            <p>Безопасность, пути и служебные действия</p>
+          </div>
+        </div>
+
+        <div class="panel-grid">
+          <div class="card">
+            <div class="card-head"><div><h2>Смена пароля</h2><p>Стандартный пароль — <code>admin</code></p></div></div>
+            <form id="password-form" class="fields-grid one">
+              <div class="field">
+                <label for="pw-current">Текущий пароль</label>
+                <input id="pw-current" class="input" type="password" autocomplete="current-password" required>
+              </div>
+              <div class="field">
+                <label for="pw-next">Новый пароль</label>
+                <input id="pw-next" class="input" type="password" autocomplete="new-password" minlength="6" maxlength="200" required>
+              </div>
+              <div class="field">
+                <label for="pw-confirm">Повторите новый пароль</label>
+                <input id="pw-confirm" class="input" type="password" autocomplete="new-password" minlength="6" maxlength="200" required>
+              </div>
+              <div class="form-actions">
+                <button class="btn btn-primary" type="submit">Сменить пароль</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><div><h2>Сведения</h2><p>Текущий экземпляр панели</p></div></div>
+            <dl class="info-list" id="panel-info">
+              <div><dt>Адрес</dt><dd id="panel-url">—</dd></div>
+              <div><dt>Версия</dt><dd id="panel-version">—</dd></div>
+              <div><dt>Node.js</dt><dd id="panel-node">—</dd></div>
+              <div><dt>Запущена</dt><dd id="panel-uptime">—</dd></div>
+              <div><dt>Папка игры</dt><dd class="mono" id="panel-game-dir">—</dd></div>
+              <div><dt>Данные панели</dt><dd class="mono" id="panel-data-dir">—</dd></div>
+            </dl>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><div><h2>Быстрый доступ к папкам</h2><p>Откроются в Проводнике Windows</p></div></div>
+          <div class="folder-actions">
+            <button class="btn btn-ghost" data-folder="game"><svg><use href="#i-folder"/></svg>Папка игры</button>
+            <button class="btn btn-ghost" data-folder="cfg"><svg><use href="#i-folder"/></svg>cfg</button>
+            <button class="btn btn-ghost" data-folder="custom"><svg><use href="#i-folder"/></svg>custom</button>
+            <button class="btn btn-ghost" data-folder="data"><svg><use href="#i-folder"/></svg>data панели</button>
+            <button class="btn btn-ghost" data-folder="backups"><svg><use href="#i-folder"/></svg>Резервные копии</button>
+            <button class="btn btn-ghost" data-folder="root"><svg><use href="#i-folder"/></svg>Корень сервера</button>
+          </div>
+        </div>
+
+        <div class="card danger-zone">
+          <div class="card-head"><div><h2>Завершение сеанса</h2><p>Пароль панели не сбрасывается</p></div></div>
+          <button class="btn btn-danger-ghost" id="panel-logout"><svg><use href="#i-logout"/></svg>Выйти из панели</button>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<div class="toasts" id="toasts"></div>
+<div id="modal-root"></div>
+
+<script src="/app.js"></script>
+</body>
+</html>

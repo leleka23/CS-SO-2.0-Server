@@ -1,0 +1,50 @@
+// Default mapcycle file for Source Offensive.
+//
+// DO NOT MODIFY THIS FILE!
+// Instead, copy it to mapcycle.txt and modify that file.  If no custom mapcycle.txt file is found,
+// this file will be used as the default.
+//
+// Also, note that the "mapcyclefile" convar can be used to specify a particular mapcycle file.
+
+ar_baggage_go
+ar_dizzy_go
+ar_lunacy_go
+ar_monastery_go
+ar_shoots_go
+cs_agency_go
+cs_assault_go
+cs_italy_go
+cs_militia_go
+cs_militia_old_go
+cs_office_go
+de_ancient_go
+de_anubis_go
+de_aztec_go
+de_bank_go
+de_boyard_go
+de_cache_go
+de_cache_old_go
+de_canals_go
+de_cbble_go
+de_chalice_go
+de_dust_go
+de_dust2_go
+de_dust2_old_go
+de_inferno_go
+de_inferno_old_go
+de_lake_go
+de_mirage_go
+de_nuke_go
+de_nuke_old_go
+de_overpass_go
+de_safehouse_go
+de_seaside_go
+de_shortdust_go
+de_shortnuke_go
+de_stmarc_go
+de_sugarcane_go
+de_train_go
+de_train_old_go
+de_tuscan_go
+de_vertigo_go
+de_vertigo_old_go
